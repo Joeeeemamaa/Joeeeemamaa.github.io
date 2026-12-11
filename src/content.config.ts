@@ -11,6 +11,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     /** Public repo URL. Leave out when there is no repo. */
     repo: z.string().url().optional(),
+    /** A playable build on this site, e.g. /play/reach-branch/. */
+    play: z.string().optional(),
     /** Private repo: the card shows "source private" instead of a link. */
     private: z.boolean().default(false),
     status: z.enum(['active', 'done', 'prototype', 'school']).default('done'),
