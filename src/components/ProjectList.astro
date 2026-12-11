@@ -1,0 +1,17 @@
+---
+import { CATEGORIES, type Project } from '../lib/projects';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+<ul class="ls">
+  {projects.map((p) => (
+    <li data-category={p.data.category}>
+      <a class="row" href={`/projects/${p.id}/`}>
+        <span class="mark">▶</span>
+        <span class="name">{p.id}</span>
+        <span class="desc">{p.data.tagline}</span>
+        <span class="tag">[{CATEGORIES[p.data.category]}]</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Shell from '../components/Shell.astro';
+import { getProjects } from '../lib/projects';
+const featured = (await getProjects()).filter((p) => p.data.featured);
+---
+<Base>
+  <section style="margin-top:40px">
+    <p class="dim">// connection established</p>
+    <h1 class="glitch">joeeeemamaa</h1>
+    <p>Games, web apps, APIs and odd experiments.<br />
+      <span class="dim">Things I build when I should probably be sleeping.</span><span class="cursor"></span></p>
+  </section>
+
+  <h2>featured</h2>
+  <div class="panel">
+    <ProjectList projects={featured} />
+  </div>
+  <p><a href="/projects/">→ ls ~/projects (everything)</a></p>
+
+  <Shell />
+</Base>

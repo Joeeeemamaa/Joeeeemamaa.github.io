@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects, CATEGORIES } from '../../lib/projects';
+const projects = await getProjects();
+---
+<Base title="projects">
+  <h1><span class="prompt">ls ~/projects</span></h1>
+  <div class="filters" role="group" aria-label="Filter by category">
+    <button data-filter="all" aria-pressed="true">all</button>
+    {Object.entries(CATEGORIES).map(([key, label]) => (
+      <button data-filter={key} aria-pressed="false">{label}</button>
+    ))}
+  </div>
+  <div class="panel">
+    <ProjectList projects={projects} />
+  </div>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const rows = document.querySelectorAll<HTMLLIElement>('.ls li');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      rows.forEach((r) => (r.hidden = f !== 'all' && r.dataset.category !== f));
+    }),
+  );
+</script>

@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getProjects, CATEGORIES, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const { Content } = await render(project);
+const d = project.data;
+---
+<Base title={d.title} description={d.tagline}>
+  <p class="dim" style="margin-top:28px"><a href="/projects/">~/projects</a>/{project.id}</p>
+  <h1 class="glitch">{d.title}</h1>
+  <p>{d.tagline}</p>
+  <p>
+    <span class={`badge ${d.status}`}>{d.status}</span>
+    <span class="dim"> · {CATEGORIES[d.category]}</span>
+    {d.team && <span class="dim"> · team: {d.team.join(', ')}</span>}
+  </p>
+  <ul class="chips">{d.stack.map((s) => <li>{s}</li>)}</ul>
+  <p>
+    {d.private
+      ? <span class="btn off" title="This repository isn't public">source private</span>
+      : d.repo && <a class="btn" href={d.repo} target="_blank" rel="noopener">view on git →</a>}
+  </p>
+  <article class="panel">
+    <Content />
+  </article>
+</Base>
