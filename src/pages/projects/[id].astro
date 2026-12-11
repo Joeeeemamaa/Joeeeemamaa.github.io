@@ -23,6 +23,7 @@ const d = project.data;
   </p>
   <ul class="chips">{d.stack.map((s) => <li>{s}</li>)}</ul>
   <p>
+    {d.play && <a class="btn" href={d.play}>▶ play in your browser</a>}
     {d.private
       ? <span class="btn off" title="This repository isn't public">source private</span>
       : d.repo && <a class="btn" href={d.repo} target="_blank" rel="noopener">view on git →</a>}
