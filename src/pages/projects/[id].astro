@@ -12,7 +12,7 @@ const { project } = Astro.props as { project: Project };
 const { Content } = await render(project);
 const d = project.data;
 ---
-<Base title={d.title} description={d.tagline}>
+<Base title={d.title} description={d.tagline} theme={d.theme}>
   <p class="dim" style="margin-top:28px"><a href="/projects/">~/projects</a>/{project.id}</p>
   <h1 class="glitch">{d.title}</h1>
   <p>{d.tagline}</p>
@@ -27,6 +27,22 @@ const d = project.data;
       ? <span class="btn off" title="This repository isn't public">source private</span>
       : d.repo && <a class="btn" href={d.repo} target="_blank" rel="noopener">view on git →</a>}
   </p>
+  {d.basedOn && (
+    <p class="credit">
+      Built on <a href={d.basedOn.url} target="_blank" rel="noopener">{d.basedOn.author}/{d.basedOn.name}</a>.
+      The original app is {d.basedOn.author}'s work; this page covers what I added.
+    </p>
+  )}
+  {d.media.length > 0 && (
+    <div class:list={["media", { grid: d.media.length > 2 }]}>
+      {d.media.map((m) => (
+        <figure>
+          <img src={m.src} alt={m.alt} loading="lazy" decoding="async" />
+          <figcaption>{m.alt}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
   <article class="panel">
     <Content />
   </article>

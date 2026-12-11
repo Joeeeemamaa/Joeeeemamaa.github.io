@@ -7,6 +7,16 @@ repo: https://github.com/Joeeeemamaa/dragon-flight
 private: true
 status: active
 featured: true
+theme: map
+media:
+  - src: /media/df-dive.webp
+    alt: "Diving: from a natural glide into a full tuck, then the dragon pulls out on its own"
+  - src: /media/df-loop.webp
+    alt: "A loop on Expert, where you fly every part yourself"
+  - src: /media/df-skip.webp
+    alt: "Water skip: touch the sea shallow and fast, bounce off and keep the speed"
+  - src: /media/df-landing.webp
+    alt: "Flare landing: brake and pitch up just before the ledge"
 order: 1
 ---
 

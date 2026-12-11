@@ -1,0 +1,218 @@
+/* Per-project page themes, switched with <body data-theme="...">.
+   Each one re-skins the same markup: colours, type, panels and a few touches of its own. */
+@import '@fontsource/m-plus-rounded-1c/latin-400.css';
+@import '@fontsource/m-plus-rounded-1c/latin-700.css';
+@import '@fontsource/im-fell-english/latin-400.css';
+@import '@fontsource/im-fell-english/latin-400-italic.css';
+@import '@fontsource/chakra-petch/400.css';
+@import '@fontsource/chakra-petch/700.css';
+@import '@fontsource/cinzel/400.css';
+@import '@fontsource/cinzel/700.css';
+
+/* Shared: media frames and the credit box */
+.media { display: grid; gap: 14px; margin: 18px 0; }
+.media.grid { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.media figure { margin: 0; }
+.media img { display: block; width: 100%; height: auto; border: 1px solid #2a2a2a; }
+.media figcaption { font-size: 0.85em; color: var(--dim); margin-top: 6px; }
+.credit {
+  border-left: 3px solid var(--red);
+  background: var(--red-soft);
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+
+/* ───────────── miku: concert stage, teal and pink ───────────── */
+[data-theme='miku'] {
+  --bg: #0c1424;
+  --panel: rgba(18, 30, 52, 0.85);
+  --text: #e3f4f3;
+  --dim: #8fb3b8;
+  --red: #39c5bb;
+  --red-soft: rgba(57, 197, 187, 0.12);
+  --red-glow: rgba(57, 197, 187, 0.45);
+  --pink: #ff5fa2;
+  --mono: 'M PLUS Rounded 1c', system-ui, sans-serif;
+}
+[data-theme='miku'] body {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(57, 197, 187, 0.18), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(255, 95, 162, 0.16), transparent 50%),
+    /* faint music staff */
+    repeating-linear-gradient(to bottom, transparent 0 46px, rgba(57, 197, 187, 0.06) 46px 47px, transparent 47px 54px, rgba(57, 197, 187, 0.06) 54px 55px, transparent 55px 62px, rgba(57, 197, 187, 0.06) 62px 63px, transparent 63px 140px),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme='miku'] body::before, [data-theme='miku'] body::after { display: none; }
+[data-theme='miku'] .panel, [data-theme='miku'] .bar { border-radius: 16px; border-color: rgba(57, 197, 187, 0.35); }
+[data-theme='miku'] .bar { border-bottom-color: var(--pink); }
+[data-theme='miku'] h1 { font-weight: 700; letter-spacing: 1px; }
+[data-theme='miku'] .glitch { animation: none; text-shadow: 3px 3px 0 var(--pink), 0 0 18px var(--red-glow); }
+[data-theme='miku'] h2::before { content: '♪ '; color: var(--pink); }
+[data-theme='miku'] .chips li { border-radius: 999px; border-color: rgba(57, 197, 187, 0.5); color: var(--text); }
+[data-theme='miku'] .btn { border-radius: 999px; background: linear-gradient(90deg, #39c5bb, #2aa69e); color: #062220; border: 0; font-weight: 700; }
+[data-theme='miku'] .btn:hover { background: linear-gradient(90deg, #ff5fa2, #e44b8d); color: #fff; }
+[data-theme='miku'] .media img { border-radius: 14px; border-color: rgba(57, 197, 187, 0.35); box-shadow: 0 0 24px rgba(57, 197, 187, 0.15); }
+[data-theme='miku'] a { color: var(--red); }
+[data-theme='miku'] strong { color: var(--pink); }
+
+/* ───────────── map: old explorer's chart ───────────── */
+[data-theme='map'] {
+  --bg: #e9d8b0;
+  --panel: rgba(244, 232, 200, 0.75);
+  --text: #3a2817;
+  --dim: #7a5f3e;
+  --red: #8c2f12;
+  --red-soft: rgba(140, 47, 18, 0.08);
+  --red-glow: rgba(140, 47, 18, 0.25);
+  --mono: 'IM Fell English', Georgia, serif;
+}
+[data-theme='map'] body {
+  font-size: 18px;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgba(92, 58, 24, 0.38) 100%),
+    /* faint latitude/longitude grid */
+    repeating-linear-gradient(0deg, transparent 0 119px, rgba(90, 60, 30, 0.12) 119px 120px),
+    repeating-linear-gradient(90deg, transparent 0 119px, rgba(90, 60, 30, 0.12) 119px 120px),
+    var(--bg);
+  background-attachment: fixed;
+}
+/* paper grain instead of static, no scanlines */
+[data-theme='map'] body::before { opacity: 0.22; mix-blend-mode: multiply; animation: none; filter: sepia(1); }
+[data-theme='map'] body::after {
+  /* compass rose in the corner */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='none' stroke='%236b4a2a' stroke-width='0.8' opacity='0.55'%3E%3Ccircle r='34'/%3E%3Ccircle r='30'/%3E%3Cpath d='M0-46L6-6L46 0L6 6L0 46L-6 6L-46 0L-6-6Z'/%3E%3Cpath d='M-24-24L-3-3M24-24L3-3M24 24L3 3M-24 24L-3 3'/%3E%3C/g%3E%3Cpath d='M0-46L6-6L0 0Z M46 0L6 6L0 0Z M0 46L-6 6L0 0Z M-46 0L-6-6L0 0Z' fill='%236b4a2a' opacity='0.5'/%3E%3Ctext y='-38' text-anchor='middle' font-family='serif' font-size='9' fill='%236b4a2a' opacity='0.7'%3EN%3C/text%3E%3C/svg%3E") no-repeat right 24px bottom 24px / 170px;
+  inset: auto 0 0 auto;
+  width: 220px;
+  height: 220px;
+  z-index: 0;
+}
+[data-theme='map'] .wrap { position: relative; z-index: 1; }
+[data-theme='map'] .bar { background: rgba(244, 232, 200, 0.6); border: 1px solid #8a6a44; border-bottom: 3px double #8a6a44; box-shadow: none; }
+[data-theme='map'] .bar .logo { color: var(--text); }
+[data-theme='map'] .panel { border: 3px double #8a6a44; box-shadow: 2px 3px 12px rgba(70, 40, 10, 0.18); }
+[data-theme='map'] h1, [data-theme='map'] h2, [data-theme='map'] h3 { color: #2b1c0e; font-weight: 400; }
+[data-theme='map'] h1 { font-size: 2.6em; letter-spacing: 3px; font-variant: small-caps; }
+[data-theme='map'] .glitch { animation: none; text-shadow: 1px 1px 0 rgba(140, 47, 18, 0.25); }
+[data-theme='map'] h2 { font-style: italic; font-size: 1.35em; border-bottom: 1px dashed #8a6a44; padding-bottom: 2px; }
+[data-theme='map'] h2::before { content: '✠ '; color: var(--red); font-style: normal; }
+[data-theme='map'] li::marker { content: '⚓ '; color: var(--red); font-size: 0.8em; }
+[data-theme='map'] .chips li::marker { content: none; }
+[data-theme='map'] .chips li { border: 1px solid #8a6a44; color: var(--text); font-style: italic; }
+[data-theme='map'] .badge { transform: rotate(-4deg); display: inline-block; border-width: 2px; font-variant: small-caps; }
+[data-theme='map'] .badge.active { color: #2f6b2a; }
+[data-theme='map'] .btn { border: 2px solid #8a6a44; color: var(--text); box-shadow: none; }
+[data-theme='map'] .btn.off { border-style: dashed; color: var(--dim); }
+[data-theme='map'] .media img { border: 6px solid #f4e8c8; outline: 1px solid #8a6a44; box-shadow: 3px 4px 14px rgba(60, 35, 10, 0.35); filter: sepia(0.15); }
+[data-theme='map'] .media figure:nth-child(odd) { transform: rotate(-0.6deg); }
+[data-theme='map'] .media figure:nth-child(even) { transform: rotate(0.5deg); }
+[data-theme='map'] .prompt::before { content: ''; }
+[data-theme='map'] footer .prompt { display: none; }
+[data-theme='map'] .credit { border-left-color: #8a6a44; }
+
+/* ───────────── cyber: neon and glitch ───────────── */
+[data-theme='cyber'] {
+  --bg: #07050c;
+  --panel: rgba(16, 8, 20, 0.9);
+  --text: #f1e9ee;
+  --dim: #9b8a96;
+  --red: #ff2a45;
+  --red-soft: rgba(255, 42, 69, 0.12);
+  --red-glow: rgba(255, 42, 69, 0.55);
+  --yellow: #f5e600;
+  --mono: 'Chakra Petch', 'JetBrains Mono', monospace;
+}
+[data-theme='cyber'] body {
+  background:
+    linear-gradient(rgba(255, 42, 69, 0.07) 1px, transparent 1px) 0 0 / 100% 4px,
+    radial-gradient(ellipse at 80% -10%, rgba(255, 42, 69, 0.25), transparent 50%),
+    var(--bg);
+  background-attachment: fixed;
+}
+[data-theme='cyber'] body::before { opacity: 0.1; }
+[data-theme='cyber'] .panel, [data-theme='cyber'] .bar {
+  border: 1px solid var(--red);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  box-shadow: none;
+}
+[data-theme='cyber'] .bar { background: linear-gradient(90deg, rgba(255, 42, 69, 0.18), rgba(16, 8, 20, 0.9) 45%); }
+[data-theme='cyber'] h1 { text-transform: uppercase; font-weight: 700; letter-spacing: 4px; }
+[data-theme='cyber'] .glitch { animation: cyber-glitch 2.4s infinite; }
+@keyframes cyber-glitch {
+  0%, 88%, 100% { text-shadow: 2px 0 var(--red), -2px 0 #00f0ff; transform: none; clip-path: none; }
+  90% { text-shadow: -4px 0 var(--red), 4px 0 #00f0ff; transform: translateX(3px) skewX(-8deg); clip-path: inset(10% 0 45% 0); }
+  92% { text-shadow: 4px 0 var(--yellow), -4px 0 var(--red); transform: translateX(-3px); clip-path: inset(55% 0 5% 0); }
+  94% { transform: none; clip-path: none; }
+}
+[data-theme='cyber'] h2 { text-transform: uppercase; letter-spacing: 2px; }
+[data-theme='cyber'] h2::before { content: '▌'; color: var(--yellow); }
+[data-theme='cyber'] .chips li { border-color: var(--yellow); color: var(--yellow); text-transform: uppercase; font-size: 0.78em; letter-spacing: 1px; }
+[data-theme='cyber'] .btn { background: var(--red); color: #07050c; border: 0; font-weight: 700; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%); }
+[data-theme='cyber'] .btn.off { background: #2a1a24; color: var(--dim); }
+[data-theme='cyber'] strong { color: var(--yellow); }
+[data-theme='cyber'] .credit { border-left-color: var(--yellow); background: rgba(245, 230, 0, 0.07); }
+[data-theme='cyber'] .media img { border-color: var(--red); }
+
+/* ───────────── jrpg: classic menu windows ───────────── */
+[data-theme='jrpg'] {
+  --bg: #0b1033;
+  --panel: linear-gradient(180deg, #2b3fa8 0%, #18257a 55%, #101a5c 100%);
+  --text: #f4f6ff;
+  --dim: #b8c2f0;
+  --red: #ffd45c;
+  --red-soft: rgba(255, 212, 92, 0.12);
+  --red-glow: rgba(255, 212, 92, 0.4);
+  --mono: 'Cinzel', Georgia, serif;
+}
+[data-theme='jrpg'] body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.5) 0 1px, transparent 2px) 0 0 / 160px 160px,
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.35) 0 1px, transparent 2px) 0 0 / 230px 230px,
+    linear-gradient(180deg, #050826, #121a52);
+  background-attachment: fixed;
+}
+[data-theme='jrpg'] body::before, [data-theme='jrpg'] body::after { display: none; }
+[data-theme='jrpg'] .panel, [data-theme='jrpg'] .bar {
+  background: var(--panel);
+  border: 3px solid #e9ecff;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #0b1033, 4px 6px 0 rgba(0, 0, 0, 0.45);
+}
+[data-theme='jrpg'] .bar .logo, [data-theme='jrpg'] .bar nav a { font-family: 'Cinzel', serif; }
+[data-theme='jrpg'] h1, [data-theme='jrpg'] h2, [data-theme='jrpg'] h3 { font-family: 'Cinzel', serif; color: #fff; text-shadow: 2px 2px 0 #0b1033; }
+[data-theme='jrpg'] .glitch { animation: none; color: var(--red); text-shadow: 3px 3px 0 #0b1033; }
+[data-theme='jrpg'] h2::before { content: '◆ '; color: var(--red); }
+[data-theme='jrpg'] article li::marker { content: '▶ '; color: var(--red); }
+[data-theme='jrpg'] .chips li { border: 2px solid #e9ecff; border-radius: 6px; background: #18257a; color: #fff; }
+[data-theme='jrpg'] .btn { border: 3px solid #e9ecff; border-radius: 6px; background: #18257a; color: #fff; box-shadow: 3px 3px 0 #0b1033; font-family: 'Cinzel', serif; }
+[data-theme='jrpg'] .btn::before { content: '☞ '; color: var(--red); }
+[data-theme='jrpg'] .btn.off::before { content: ''; }
+[data-theme='jrpg'] .media img { border: 3px solid #e9ecff; border-radius: 8px; }
+[data-theme='jrpg'] strong { color: var(--red); }
+[data-theme='jrpg'] code { color: #fff; }
+
+/* ───────────── veil: VeilNet at full strength ───────────── */
+[data-theme='veil'] {
+  --mono: 'Courier New', monospace;
+  --red: #ff2020;
+}
+[data-theme='veil'] body { animation: veil-flicker 8s infinite; }
+@keyframes veil-flicker {
+  0%, 100% { background-color: #0a0a0a; } 20% { background-color: #090909; } 40% { background-color: #0b0b0b; } 60% { background-color: #080808; }
+}
+[data-theme='veil'] body::before { opacity: 0.15; animation: static-jump 0.5s steps(1) infinite, veil-dim 0.3s infinite alternate; }
+@keyframes veil-dim { from { opacity: 0.12; } to { opacity: 0.17; } }
+[data-theme='veil'] h1 { text-transform: uppercase; letter-spacing: 3px; text-align: center; }
+[data-theme='veil'] .glitch { animation: veil-glitch 1s infinite alternate; }
+@keyframes veil-glitch {
+  0% { text-shadow: 2px 2px 5px #ff0000; }
+  25% { text-shadow: -2px -2px 5px #00ff00; }
+  50% { text-shadow: 2px -2px 5px #0000ff; }
+  75% { text-shadow: -2px 2px 5px #ffff00; }
+  100% { text-shadow: 2px 2px 5px #ff0000; }
+}
+[data-theme='veil'] .panel { box-shadow: 0 0 14px rgba(255, 0, 0, 0.35); border-radius: 5px; }
+[data-theme='veil'] h2::before { content: '▶ '; }
+[data-theme='veil'] article p:hover { text-shadow: 0 0 5px #ff0000; }

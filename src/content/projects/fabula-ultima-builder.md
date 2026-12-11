@@ -7,6 +7,10 @@ repo: https://github.com/Joeeeemamaa/fabula-ultima-builder
 private: true
 status: active
 featured: true
+theme: jrpg
+media:
+  - src: /media/fabula.webp
+    alt: "Loading a sample level-5 Black Knight, then walking through the wizard steps"
 order: 2
 ---
 

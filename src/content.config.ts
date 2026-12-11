@@ -15,6 +15,12 @@ const projects = defineCollection({
     private: z.boolean().default(false),
     status: z.enum(['active', 'done', 'prototype', 'school']).default('done'),
     team: z.array(z.string()).optional(),
+    /** The project this one builds on, credited at the top of its page. */
+    basedOn: z.object({ name: z.string(), author: z.string(), url: z.string().url() }).optional(),
+    /** Page theme. Leave out for the default terminal look. */
+    theme: z.enum(['miku', 'map', 'cyber', 'jrpg', 'veil']).optional(),
+    /** GIFs or images in public/media/, shown above the write-up. */
+    media: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     featured: z.boolean().default(false),
     /** Lower comes first. */
     order: z.number().default(100),
