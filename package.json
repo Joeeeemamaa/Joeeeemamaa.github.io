@@ -8,6 +8,10 @@
   },
   "type": "module",
   "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "astro": "^7.5.0"
   },
   "private": true

@@ -6,6 +6,7 @@ stack: [HTML, CSS, JavaScript, Webpack]
 private: true
 status: active
 featured: true
+theme: veil
 order: 0
 ---
 
