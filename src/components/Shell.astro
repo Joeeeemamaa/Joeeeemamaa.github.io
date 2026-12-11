@@ -1,0 +1,94 @@
+---
+import { getProjects, CATEGORIES } from '../lib/projects';
+const projects = (await getProjects()).map((p) => ({
+  id: p.id,
+  title: p.data.title,
+  tagline: p.data.tagline,
+  category: p.data.category,
+}));
+const categories = Object.keys(CATEGORIES);
+---
+<section class="panel shell" aria-label="Interactive shell">
+  <div class="out" id="shell-out">Type <b>help</b> to explore, or just click around.</div>
+  <form class="line" id="shell-form" autocomplete="off">
+    <span>$</span>
+    <label for="shell-in" class="sr" style="position:absolute;left:-9999px">Command</label>
+    <input id="shell-in" spellcheck="false" placeholder="help" />
+  </form>
+</section>
+
+<script is:inline type="application/json" id="shell-data" set:html={JSON.stringify({ projects, categories })} />
+
+<script>
+  const data = JSON.parse(document.getElementById('shell-data')!.textContent!);
+  const out = document.getElementById('shell-out')!;
+  const form = document.getElementById('shell-form') as HTMLFormElement;
+  const input = document.getElementById('shell-in') as HTMLInputElement;
+  const history: string[] = [];
+  let hIndex = 0;
+
+  type P = { id: string; title: string; tagline: string; category: string };
+  const projects: P[] = data.projects;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const list = (ps: P[]) => ps.map((p) => `  <a href="/projects/${p.id}/">${p.id}</a>  ${esc(p.tagline)}`).join('\n');
+
+  const commands: Record<string, (args: string[]) => string> = {
+    help: () =>
+      [
+        'commands:',
+        '  ls [games|web|veilnet]   list projects',
+        '  open <project>           open a project page',
+        '  whoami                   about me',
+        '  github                   open my GitHub',
+        '  clear                    clear the screen',
+      ].join('\n'),
+    ls: ([cat]) => {
+      if (!cat) return list(projects);
+      if (!data.categories.includes(cat)) return `ls: ${esc(cat)}: no such directory. Try: ${data.categories.join(', ')}`;
+      return list(projects.filter((p) => p.category === cat));
+    },
+    open: ([id]) => {
+      if (!id) return 'usage: open <project>';
+      const p = projects.find((x) => x.id === id) ?? projects.find((x) => x.id.startsWith(id.toLowerCase()));
+      if (!p) return `open: ${esc(id)}: not found. Try ls.`;
+      location.href = `/projects/${p.id}/`;
+      return `opening ${p.id}...`;
+    },
+    cd: (args) => commands.ls(args),
+    whoami: () => {
+      location.href = '/about/';
+      return 'opening ~/about...';
+    },
+    github: () => {
+      window.open('https://github.com/Joeeeemamaa', '_blank', 'noopener');
+      return 'opening github.com/Joeeeemamaa...';
+    },
+    sudo: () => 'nice try.',
+    clear: () => '',
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = input.value.trim();
+    input.value = '';
+    if (!raw) return;
+    history.push(raw);
+    hIndex = history.length;
+    const [cmd, ...args] = raw.split(/\s+/);
+    const fn = commands[cmd.toLowerCase()];
+    out.innerHTML = fn ? fn(args) : `${esc(cmd)}: command not found. Type help.`;
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && hIndex > 0) { input.value = history[--hIndex]; e.preventDefault(); }
+    if (e.key === 'ArrowDown') { hIndex = Math.min(history.length, hIndex + 1); input.value = history[hIndex] ?? ''; }
+    if (e.key === 'Tab') {
+      const [cmd, part] = input.value.split(/\s+/);
+      if (cmd === 'open' && part) {
+        const m = projects.find((p) => p.id.startsWith(part));
+        if (m) { input.value = `open ${m.id}`; e.preventDefault(); }
+      }
+    }
+  });
+</script>

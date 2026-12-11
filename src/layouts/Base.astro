@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'Games, web apps, APIs and odd experiments.' } = Astro.props;
+const fullTitle = title ? `${title} · joeeeemamaa` : 'joeeeemamaa · dev portfolio';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: '~/home' },
+  { href: '/projects/', label: '~/projects' },
+  { href: '/about/', label: '~/about' },
+];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="bar">
+        <a class="logo" href="/">joeeeemamaa<span class="at">@</span>dev:~$</a>
+        <nav>
+          {nav.map((n) => (
+            <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer>
+        <span class="prompt">exit</span> · <a href="https://github.com/Joeeeemamaa">github.com/Joeeeemamaa</a>
+      </footer>
+    </div>
+  </body>
+</html>
