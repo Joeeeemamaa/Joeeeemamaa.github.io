@@ -4,7 +4,7 @@ tagline: A Discord bot for Fabula Ultima with a GM roll panel built for voice ga
 category: web
 stack: [TypeScript, Cloudflare Workers, D1 (SQLite), Discord Interactions, Vitest]
 repo: https://github.com/Joeeeemamaa/fabula-table-bot
-status: prototype
+status: active
 theme: jrpg
 order: 6
 ---
@@ -38,4 +38,4 @@ Each player keeps a character sheet in the bot. In **session mode** the GM gets 
 - **Fair dice** from `crypto.getRandomValues` with rejection sampling.
 - **Shared rules.** The Check rules match the builder's engine, and the class bonuses are generated from the builder's data, keeping only names and numbers.
 - **Mechanics only.** It's an unofficial fan tool: it never quotes the rulebooks.
-- **35 tests** cover the rules, the keyword reading, builder imports, every command, the panel's buttons, menus and popup, and the signature check. It also ran end to end in Cloudflare's local runtime.
+- **35 tests** cover the rules, the keyword reading, builder imports, every command, the panel's buttons, menus and popup, and the signature check. It runs on Cloudflare's free plan.
